@@ -1,4 +1,5 @@
 #include "DatabaseEnv.h"
+#include "HeroItems.h"
 #include "ItemTemplate.h"
 #include "SpellMgr.h"
 #include "Tokenize.h"
@@ -844,7 +845,8 @@ bool Transmogrification::SuitableForTransmogrification(Player* player, ItemTempl
     if (proto->HasFlag2(ITEM_FLAG2_FACTION_ALLIANCE) && player->GetTeamId() != TEAM_ALLIANCE)
         return false;
 
-    if (!IgnoreReqClass && (proto->AllowableClass & player->getClassMask()) == 0)
+    // Classless Hero HC8: a Hero counts as every class for items (ruling 15A)
+    if (!IgnoreReqClass && (proto->AllowableClass & Hero::ItemClassMask(player)) == 0)
         return false;
 
     if (!IgnoreReqRace && (proto->AllowableRace & player->getRaceMask()) == 0)
@@ -895,7 +897,7 @@ bool Transmogrification::SuitableForTransmogrification(ObjectGuid guid, ItemTemp
     uint8 playerRace = playerData->Race;
     uint8 playerLevel = playerData->Level;
     uint32 playerRaceMask = 1 << (playerRace - 1);
-    uint32 playerClassMask = 1 << (playerData->Class - 1);
+    uint32 playerClassMask = Hero::ItemClassMaskForClass(playerData->Class); // Classless Hero HC8: every class
     TeamId playerTeamId = Player::TeamIdForRace(playerRace);
 
     std::unordered_map<uint32, uint32> playerSkillValues;

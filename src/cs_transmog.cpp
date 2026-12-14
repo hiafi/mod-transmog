@@ -18,6 +18,7 @@
 #include "Bag.h"
 #include "Chat.h"
 #include "DatabaseEnv.h"
+#include "HeroItems.h"
 #include "Item.h"
 #include "ObjectMgr.h"
 #include "Player.h"
@@ -566,7 +567,7 @@ public:
         uint8  playerRace  = cache->Race;
         uint32 playerLevel = cache->Level;
         uint32 raceMask    = 1u << (playerRace - 1);
-        uint32 classMask   = 1u << (cache->Class - 1);
+        uint32 classMask   = Hero::ItemClassMaskForClass(cache->Class); // Classless Hero HC8: every class
         TeamId teamId      = Player::TeamIdForRace(playerRace);
 
         std::unordered_map<uint32, uint32> offlineSkills;
